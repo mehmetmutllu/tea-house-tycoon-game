@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kıraathane Yerleşim Arşivi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE çalışma belgesi: bir tasarım sürecinin dosyası, sakin ve ayrıntılı
+   IDEA mimarlık ofisinin pafta dosyası: her tur bir pafta, adaylar yan yana, seçilen damgalı
+   PICTURE en üstte maket şeridi: 9 maket sürümü zaman sırasıyla, onay/ret damgasıyla
+   COLOUR oyunun mor arayüzü (koyu erik) baskın, parke turuncusu destek, seçilen için yeşil damga
+   TYPE Baloo 2 (oyunun kendi fontu) başlık + Nunito Sans metin
+   LAYOUT laptop: başlık + sayılar üstte, şerit tam genişlik; telefon: alt alta, şerit yana kayar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141018);--ink:light-dark(#1d1424,#efe9f3);--mute:light-dark(#5e5368,#b3a8bd);--plum:#3a1f5c;--plum2:light-dark(#f3eef8,#211a2b);--wood:#d9822b;--ok:#1f9d55;--no:#c8323a;--line:light-dark(#e4dcea,#33293d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--plum);color:#fff}
+.hero p{color:#e6dcf0;max-width:68ch;font-size:17px}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.nums div{border-top:2px solid var(--wood);padding-top:6px}
+.nums b{display:block;font:800 clamp(28px,3.4vw,40px)/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:#d9cce6}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:10px}
+.strip figure{flex:0 0 clamp(200px,22vw,260px);margin:0;scroll-snap-align:start}
+.strip img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%;cursor:zoom-in}
+.strip figcaption{font-size:14px;margin-top:6px;color:#e6dcf0}
+.st{display:inline-block;font-weight:700;font-size:13px;padding:1px 8px;border-radius:99px;margin-right:6px;color:#fff;white-space:nowrap}
+.st.ok{background:var(--ok)}.st.no{background:var(--no)}.st.ref{background:#7a6a8c}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .in{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);font-weight:700;font-size:15px}
+nav.toc a{text-decoration:none;padding:6px 0}
+nav.toc a:hover{color:var(--wood)}
+@media(max-width:900px){nav.toc{position:static}}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;counter-reset:s}
+.loop div{position:relative;padding:16px 18px 16px 18px;background:var(--plum2);border-left:4px solid var(--bg)}
+.loop div:first-child{border-left:0;border-radius:10px 0 0 10px}
+.loop div:last-child{border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--ok) 16%,var(--plum2))}
+.loop b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif;margin-bottom:4px}
+.loop span{font-size:15px;color:var(--mute)}
+.sec{border-top:1px solid var(--line)}
+.sec>.in>p{max-width:72ch}
+.round{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px dashed var(--line)}
+.round:first-of-type{border-top:0}
+.meta{font-size:14px;color:var(--mute);margin:0 0 6px}
+.round h3{margin-bottom:8px}
+.round p{margin:0 0 10px}
+q{font-style:italic}
+.dec{font-size:15px;background:var(--plum2);border-radius:8px;padding:10px 12px;margin-top:10px}
+.dec b{color:var(--ok)}
+.dec.red b{color:var(--no)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:14px;white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;align-content:start}
+.gal.w{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gal figure{margin:0;position:relative}
+.gal img{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;border:3px solid transparent}
+.gal.tall img{aspect-ratio:auto}
+.gal figure.pick img{border-color:var(--ok)}
+.gal figure.drop img{opacity:.72}
+.gal figcaption{font-size:14px;margin-top:4px;color:var(--mute)}
+.gal figure.pick figcaption{color:var(--ok);font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px;counter-reset:r}
+.rules div{padding:14px 16px 14px 56px;position:relative;background:var(--plum2);border-radius:10px}
+.rules div::before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:12px;font:800 26px/1 "Baloo 2",sans-serif;color:var(--wood)}
+.rules b{display:block;margin-bottom:2px}
+.rules span{font-size:15px;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px 28px;margin-top:18px}
+.tools div{border-top:2px solid var(--plum);padding-top:8px}
+:root[data-theme=dark] .tools div{border-color:var(--wood)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tools div{border-color:var(--wood)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+td a{font-weight:700}
+footer{background:var(--plum);color:#d9cce6;font-size:14px}
+#lb{position:fixed;inset:0;background:rgba(10,6,14,.92);display:none;align-items:center;justify-content:center;z-index:20;padding:16px;flex-direction:column;gap:10px}
+#lb.on{display:flex}
+#lb img{max-height:84vh;max-width:96vw;border-radius:8px}
+#lb p{color:#eee;margin:0;font-size:15px;text-align:center}
+#lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+@media(max-width:820px){.hero .lead,.round{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop div,.loop div:first-child,.loop div:last-child{border-left:0;border-radius:10px;margin-bottom:6px}}
+@media(prefers-reduced-motion:no-preference){.gal img,.strip img{transition:transform .2s}.gal img:hover,.strip img:hover{transform:scale(1.02)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+<div class="in">
+<div class="lead">
+<div>
+<h1>Köşe Kıraathanesi: mekân nasıl yerleştirildi</h1>
+<p>Bir mobil tycoon oyununun salonu, mutfağı ve ikinci katı Claude ile kuruldu. Hiçbir eşya elle sürüklenmedi. Her yerleşim sorusu ölçüldü, aynı kadrajda 4 ile 24 arası aday olarak çizildi ve tasarımcı eleyerek seçti. Seçilen yerleşim koda veri olarak yazıldı, bir test onu kilitledi.</p>
+</div>
+<div class="nums">
+<div><b>15</b><span>kat maketi sürümü</span></div>
+<div><b>211</b><span>kayıtlı karar</span></div>
+<div><b>1.848</b><span>ekran karesi</span></div>
+<div><b>163</b><span>ölçü bekçisi testi</span></div>
+</div>
+</div>
+<div class="strip" aria-label="Maket sürümleri">
+<figure><img src="img/m-v2.jpg" alt="Maket v2"><figcaption><span class="st ok">onay</span>v2 · iskelet</figcaption></figure>
+<figure><img src="img/m-v4.jpg" alt="Maket v4"><figcaption><span class="st ref">ders</span>v4 · ada disiplini</figcaption></figure>
+<figure><img src="img/m-v5a.jpg" alt="Maket v5"><figcaption><span class="st ref">ders</span>v5 · mutfak odası</figcaption></figure>
+<figure><img src="img/m-v6-6.jpg" alt="Maket v6"><figcaption><span class="st ref">ders</span>v6 · büyüme haritası</figcaption></figure>
+<figure><img src="img/m-v8.jpg" alt="Maket v8"><figcaption><span class="st no">ret</span>v8 · tek uzun salon</figcaption></figure>
+<figure><img src="img/m-v9.jpg" alt="Maket v9"><figcaption><span class="st no">ret</span>v9 · kare plan</figcaption></figure>
+<figure><img src="img/m-v12.jpg" alt="Maket v12"><figcaption><span class="st no">ret</span>v12 · sıfırdan</figcaption></figure>
+<figure><img src="img/m-v13-6.jpg" alt="Maket v13"><figcaption><span class="st ok">yayında</span>v13 · Kat 1 planı</figcaption></figure>
+<figure><img src="img/y-cephe.jpg" alt="Oyunun bugünkü Kat 1'i"><figcaption><span class="st ok">oyun</span>bugün · Kat 1</figcaption></figure>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="in">
+<a href="#yontem">Yöntem</a><a href="#maket">1 · Maketler</a><a href="#olcu">2 · Ölçü</a><a href="#oyun">3 · Oyunun içinde</a><a href="#kat2">4 · Kat 2</a><a href="#kurallar">Kurallar</a><a href="#araclar">Araçlar</a><a href="#dizin">Dizin</a>
+</div></nav>
+
+<section class="band" id="yontem"><div class="in">
+<h2>Her yerleşim sorusu aynı beş adımdan geçti</h2>
+<p>Haziran 2026'dan bugüne 640 commit. Yöntem kendiliğinden oturmadı: maket v3, v8, v9 ve v12 reddedildikten, mobilya ölçüsü üç tur üst üste değiştikten sonra yazılı kural hâline geldi (D-072, D-084).</p>
+<div class="loop">
+<div><b>Soru</b><span>Tasarımcının kendi cümlesi kayda geçer: <q>mutfak dediğin 4 köşe bir yer olur</q>.</span></div>
+<div><b>Ölç</b><span>Şikâyet sayıya çevrilir: koridor genişliği, insan boyuna oran, görünür alan yüzdesi.</span></div>
+<div><b>Aday</b><span>6-12 seçenek oyunun kendi ışığı ve modelleriyle, birebir aynı kadrajda çizilir.</span></div>
+<div><b>Ele</b><span>Tasarımcı görerek seçer. Seçenekleri metinle anlatmak yetmedi.</span></div>
+<div><b>Dondur</b><span>Karar D-numarasıyla yazılır, ölçü bir bekçi testiyle kilitlenir.</span></div>
+</div>
+</div></section>
+
+<section class="band sec" id="maket"><div class="in">
+<h2>1 · Maketler: kat planı on beş sürümde bulundu</h2>
+<p class="meta">3-5 Eylül 2026 · <span class="code">docs/maket/</span> · gezilebilir three.js maketleri</p>
+<p>Oyuna geçmeden önce kat, tek dosyalık gezilebilir 3B maketlerde tasarlandı. Reddedilen sürümler silinmedi. Her birinin dersi bir sonrakinin kuralı oldu.</p>
+
+<div class="round">
+<div><p class="meta">v2 → v3 · 3 Eylül</p><h3>İskelet onaylandı, katı ızgara reddedildi</h3>
+<p>v2: ortada kapı, ortada yolluk, ortada merdiven; cadde ve komşu binalarla. v3 masaları katı bir ızgaraya dizdi.</p>
+<p><q>Çok kötü oldu.</q></p>
+<div class="dec red"><b>Ders:</b> düzen hissi isteniyor ama CAD gibi ölü bir ızgara değil.</div></div>
+<div class="gal w"><figure class="pick"><img src="img/m-v2.jpg" alt="v2"><figcaption>v2 · onaylı iskelet</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">v4 → v5 · 4 Eylül</p><h3>Ada disiplini, sonra dört duvarlı mutfak</h3>
+<p>v4 her oturma grubunu tek dikdörtgen adaya topladı. Grup ±3,5° serbest kalır, hizalı ama canlı durur.</p>
+<p><q>Mutfak şeridi bir mutfakmış gibi izlenim uyandırmıyor; mutfak dediğin 4 köşe bir yer olur.</q></p>
+<div class="dec"><b>Seçilen:</b> 6,5 × 8,6 mutfak odası, iki varyant (kapalı A / yarı açık B).</div></div>
+<div class="gal w"><figure><img src="img/m-v4.jpg" alt="v4"><figcaption>v4 · ada disiplini</figcaption></figure><figure><img src="img/m-v5a.jpg" alt="v5 A"><figcaption>v5 A · kapalı oda</figcaption></figure><figure><img src="img/m-v5b.jpg" alt="v5 B"><figcaption>v5 B · yarı açık</figcaption></figure><figure><img src="img/m-mutfak-a.jpg" alt="Mutfak yakın"><figcaption>mutfak odası yakın plan</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">v6 · 4 Eylül</p><h3>Bitmiş kat son karedir</h3>
+<p>Önceki maketler bitmiş katı gösteriyordu. v6 oraya varan yolu çizdi: mutfak iki tezgâh karosuyla doğar, beş kademede yerinde büyür; açılmamış bölüm tahta perdenin arkasında durur.</p>
+<div class="dec"><b>Kural oldu:</b> yeni bir alan tasarlanırken önce adım adım açılma akışı çizilir.</div></div>
+<div class="gal"><figure><img src="img/m-v6-1.jpg" alt="v6 adım 1"><figcaption>adım 1</figcaption></figure><figure><img src="img/m-v6-3.jpg" alt="v6 adım 3"><figcaption>adım 3</figcaption></figure><figure><img src="img/m-v6-6.jpg" alt="v6 adım 6"><figcaption>adım 6</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">v8 · v9 · v12 · 5 Eylül</p><h3>Üç ret, tek ders</h3>
+<p>v8 yana doğru büyüyen uzun salondu: <q>yana doğru büyüme çok kötü, bir önceki kare yapıya dön.</q> v9 kare planı denedi. v12 üç katı sıfırdan kurdu: <q>bu ne rezalet, v2'ye dön.</q></p>
+<div class="dec red"><b>Ders:</b> onaylı düzen yeniden çizilmez, üstüne katman eklenir.</div></div>
+<div class="gal"><figure class="drop"><img src="img/m-v8.jpg" alt="v8"><figcaption>v8 · reddedildi</figcaption></figure><figure class="drop"><img src="img/m-v9.jpg" alt="v9"><figcaption>v9 · reddedildi</figcaption></figure><figure class="drop"><img src="img/m-v12.jpg" alt="v12"><figcaption>v12 · reddedildi</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">v13 · 5 Eylül · D-033 · D-034 · D-036</p><h3>Kat 1 planı kesinleşti</h3>
+<p>v2 iskeleti, altı adımlı açılma katmanı. Masalar tek ızgarada: sütun aralığı 3,2, satır aralığı 6,4, yan duvarla mobilya arasında 4,5'lik çevre koridoru. Orta şeride sırt sırta banket adaları ve ikili masalar girdi.</p>
+<p><q>Lavabo en başta harabe gibi dursun, sonradan parasını vererek açılsın.</q></p>
+<div class="dec"><b>Seçilen:</b> kilitli alan hiç çizilmez; açık alandaki kilitli obje tahta perde, duba ve iskeleyle tadilatta durur.</div></div>
+<div class="gal"><figure><img src="img/m-v13-1.jpg" alt="v13 adım 1"><figcaption>adım 1</figcaption></figure><figure><img src="img/m-v13-tadilat.jpg" alt="v13 tadilat"><figcaption>adım 3 · tadilat hâli</figcaption></figure><figure class="pick"><img src="img/m-v13-6.jpg" alt="v13 adım 6"><figcaption>adım 6 · banket şeridi</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="band sec" id="olcu"><div class="in">
+<h2>2 · Maketten oyuna: önce ölçü dondu</h2>
+<p class="meta">7-8 Eylül 2026 · D-070 · D-072 · D-075 · D-076 · D-077</p>
+<p>Maket ile oyun iki ayrı programdı; renkleri hiçbir zaman birebir tutmadı. Kabul ölçütü "yan yana aynı mı" olmaktan çıktı, bir sayı listesi oldu. Sıra kilitlendi: önce ölçü, sonra sistem, sanat cilası en son.</p>
+
+<div class="round">
+<div><p class="meta">D-070 · transkripsiyon</p><h3>Kat tek geçişte taşındı</h3>
+<p>Lavabo odası üç kez parça parça denenip tutmayınca plan durduruldu. Duvarlar, zemin, mobilya ölçüleri ve kamera, maketin kat kurucusundan tek seferde oyuna aktarıldı.</p></div>
+<div class="gal w"><figure><img src="img/o-plan-maket.jpg" alt="Maket planı"><figcaption>maket · üstten plan</figcaption></figure><figure class="pick"><img src="img/o-plan-oyun.jpg" alt="Oyun planı"><figcaption>oyun · aynı kadraj</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-075 · D-076 · referans ölçek tuzağı</p><h3>Mobilya değil karakter küçüktü</h3>
+<p><q>Karaktere göre masalar ve tabureler çok büyük durdu.</q> Üç tur boyunca mobilya kısıldı. Kök sebep ölçülünce bulundu: maketin insanı 1,80, oyunun karakteri 1,29 idi.</p>
+<div class="dec"><b>Seçilen:</b> karakter 1,75'e büyüdü, mobilya maketin ölçüsünde kaldı. Kural: maketten ölçü almadan önce insan boyu karşılaştırılır.</div></div>
+<div class="gal w"><figure class="drop"><img src="img/o-oran-once.jpg" alt="Oran önce"><figcaption>önce · 1,29'luk karakter</figcaption></figure><figure class="pick"><img src="img/o-oran-sonra.jpg" alt="Oran sonra"><figcaption>sonra · 1,75</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-077 · bekçi testi</p><h3>Ölçü bir belge değil, bir test</h3>
+<p>"Ölçüye dokunma" kuralı yazılıydı ve üç turda ihlal edildi. Artık 163 bekçi, koddaki her ankrajı (masa, duvar, aktör, kamera, pad noktaları) dondurulmuş değerle karşılaştırıyor. Sessiz bir sapma testi kırar.</p>
+<p class="code">tests/olcu-donduruldu.test.ts</p></div>
+<div class="gal w"><figure><img src="img/o-bmm-plan.jpg" alt="Donmuş plan"><figcaption>donmuş Kat 1 planı</figcaption></figure><figure><img src="img/o-bmm-salon.jpg" alt="Salon"><figcaption>salon · oyun kamerası</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="band sec" id="oyun"><div class="in">
+<h2>3 · Oyunun içinde: yerleşim seviyeyle büyür</h2>
+<p class="meta">9-23 Eylül 2026 · KayKit CC0 modelleri, ölçek insan boyundan</p>
+
+<div class="round">
+<div><p class="meta">D-127 · Faz R2</p><h3>Mutfak duvara paralel oturdu</h3>
+<p><q>Sol duvara paralel olması gerekir.</q> Ölçüm tek kök buldu: çizim ölçüsü dünya ekseninden geliyordu. Tezgâh ile çarpışma kutusunun örtüşmesi 0,19'du, gövde duvarı 0,79 birim deliyordu.</p>
+<div class="dec"><b>Seçilen:</b> çizim kutuya uyar. Kutuyu çizime döndüren seçenek sorulmadan elendi, çünkü tasarımcının cümlesinin tersiydi.</div></div>
+<div class="gal w tall"><figure class="drop"><img src="img/y-mutfak-once.jpg" alt="Mutfak önce"><figcaption>önce</figcaption></figure><figure class="pick"><img src="img/y-mutfak-sonra.jpg" alt="Mutfak sonra"><figcaption>sonra</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-119 · S22</p><h3>Mutfak altı kademede büyür</h3>
+<p>Erken basamaklarda gövdeler yerinde büyür, geç ve pahalı basamaklarda odanın boşluğunda bir ada doğar. Kolu sezgi değil iki sayı seçti: her basamakta eklenen kütle ve fiyatla görünen değişimin uyumu.</p></div>
+<div class="gal"><figure><img src="img/y-kademe-1.jpg" alt="Kademe 1"><figcaption>kademe 1</figcaption></figure><figure><img src="img/y-kademe-3.jpg" alt="Kademe 3"><figcaption>kademe 3</figcaption></figure><figure class="pick"><img src="img/y-kademe-6.jpg" alt="Kademe 6"><figcaption>kademe 6</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-141 · T7</p><h3>Banket masayla ortadan büyür</h3>
+<p>Her masa kendi bank yüzünü getirir, şerit iç sütundan dışa doğru uzar. Tasarımcının kuralı: minder parça parça değil adaya komple gelir; önce banket uzar, sonra minder.</p></div>
+<div class="gal"><figure><img src="img/y-banket-1.jpg" alt="Banket 1"><figcaption>1 masa</figcaption></figure><figure><img src="img/y-banket-4.jpg" alt="Banket 4"><figcaption>4 masa</figcaption></figure><figure class="pick"><img src="img/y-banket-12.jpg" alt="Banket 12"><figcaption>12 masa</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-104 · S7</p><h3>Seviye mekânda okunur</h3>
+<p>WC kabinleri seviye atladıkça çoğalır. Panelde bir sayı yerine oyuncu odanın kendisine bakarak seviyeyi görür.</p></div>
+<div class="gal w"><figure><img src="img/y-wc-1.jpg" alt="WC 1"><figcaption>seviye 1</figcaption></figure><figure class="pick"><img src="img/y-wc-6.jpg" alt="WC 6"><figcaption>seviye 6</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-129 · R4</p><h3>Açılmamış her yer bahçe</h3>
+<p>"Bitmemiş" hissi ölçüldü: zemin karenin ortalama %59,6'sı, renk çeşitliliği modellerin 5-6'da biri. Dört boşluk adayı, üç zemin ve üç duvar adayı çizildi.</p>
+<p><q>Zemin ve duvar şu anki hâliyle kalsın.</q></p>
+<div class="dec"><b>Seçilen:</b> yalnız C2, bahçe: çim, çit ve ağaç.</div></div>
+<div class="gal w"><figure><img src="img/y-cevre-c1.jpg" alt="C1"><figcaption>C1</figcaption></figure><figure class="pick"><img src="img/y-cevre-c2.jpg" alt="C2"><figcaption>C2 · seçildi</figcaption></figure><figure><img src="img/y-cevre-c3.jpg" alt="C3"><figcaption>C3</figcaption></figure><figure><img src="img/y-cevre-c4.jpg" alt="C4"><figcaption>C4</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="band sec" id="kat2"><div class="in">
+<h2>4 · Kat 2: aynı yöntem, sıfırdan bir kat</h2>
+<p class="meta">12-24 Kasım 2026 · okey ve tavla katı · adaylar <span class="code">tools/kat2-maket.tsx</span> ve <span class="code">tools/kat2-esya.tsx</span></p>
+<p>Kat 1'den farklı olarak maket ayrı bir program değildi. Adaylar oyunun kendi ışığı, duvarı, KayKit mobilyası ve karakterleriyle çizildi. Böylece seçilen kare, oyunda göreceğin kare oldu.</p>
+
+<div class="round">
+<div><p class="meta">D-179 · tur 1 · plan</p><h3>Dört plan adayı, B seçildi</h3>
+<p>Kat 1'in üç alanı ters sırayla açılır: arka merdiven salonu, sol ön okey salonu, sağ ön tavla köşesi. A boş ve geniş kaldı, C'nin ilk adımında ocak yarı kapalıydı, D'nin balkonu kameranın arkasında kaldı.</p></div>
+<div class="gal w"><figure><img src="img/k-plan-a.jpg" alt="Plan A"><figcaption>A</figcaption></figure><figure class="pick"><img src="img/k-plan-b.jpg" alt="Plan B"><figcaption>B · bölmeli salonlar</figcaption></figure><figure><img src="img/k-plan-c.jpg" alt="Plan C"><figcaption>C</figcaption></figure><figure><img src="img/k-plan-d.jpg" alt="Plan D"><figcaption>D</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-180 → D-210 · tur 2a · bölme</p><h3>Salonlar nasıl ayrılır</h3>
+<p>Beş ayrım ve sekiz zemin takımı aynı kadrajda. İlk seçim tam bölmeydi: <q>en başta tam bölme, gerekirse sonra kaldırırız.</q> Oyun testinde kaldırıldı: bütün bölmeler 0,6'ya indi.</p>
+<div class="dec"><b>Bugün:</b> alçak bölme, tek düz ahşap zemin. Karar dönebilir, ama her dönüş kayıtlı.</div></div>
+<div class="gal w"><figure><img src="img/k-bolme-tam.jpg" alt="Tam bölme"><figcaption>tam · ilk seçim</figcaption></figure><figure class="pick"><img src="img/k-bolme-alcak.jpg" alt="Alçak"><figcaption>alçak · bugün</figcaption></figure><figure><img src="img/k-bolme-parmak.jpg" alt="Parmaklık"><figcaption>parmaklık</figcaption></figure><figure><img src="img/k-bolme-yok.jpg" alt="Yok"><figcaption>bölmesiz</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-181 · tur 2b · eşya</p><h3>24 görünüş adayı, seviye yolları</h3>
+<p>Okey, tavla, cezve ocağı ve merdiven için altışar aday. Okeyde dört kişi sabit olduğu için seviye oturak sayısıyla gösterilemezdi. Tasarımcı yolları gördükçe tarif etti: <q>sandalye D gibi, masa E gibi, sonda arkalık da mavi.</q> F'yi görünce G'yi seçti.</p>
+<div class="dec"><b>Seçilen:</b> okey yol G (tabure, ahşap sandalye, mavi minder, büyüyen masa, tam döşemeli sandalye) · tavla yol A.</div></div>
+<div class="gal"><figure><img src="img/k-okey-1.jpg" alt="Okey 1"><figcaption>okey 1</figcaption></figure><figure><img src="img/k-okey-2.jpg" alt="Okey 2"><figcaption>okey 2</figcaption></figure><figure><img src="img/k-okey-3.jpg" alt="Okey 3"><figcaption>okey 3</figcaption></figure><figure><img src="img/k-okey-4.jpg" alt="Okey 4"><figcaption>okey 4</figcaption></figure><figure><img src="img/k-okey-5.jpg" alt="Okey 5"><figcaption>okey 5</figcaption></figure><figure><img src="img/k-okey-6.jpg" alt="Okey 6"><figcaption>okey 6</figcaption></figure></div>
+<div style="grid-column:1/-1" class="gal w tall"><figure class="pick"><img src="img/k-okey-yol-g.jpg" alt="Okey yol G"><figcaption>okey yol G · Sv1 → Sv5</figcaption></figure><figure class="pick"><img src="img/k-tavla-yol-a.jpg" alt="Tavla yol A"><figcaption>tavla yol A · Sv1 → Sv5</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-191 · akış turu</p><h3>Önce akış, sonra eşya yeri</h3>
+<p>Kat, oyuncunun göreceği sırayla adım adım çizildi: hazır bir okey masası ve en kötü mutfakla başlar, servis ilk dakikada döner. Kapalı alan sıva duvarın arkasında kaba inşaattır.</p>
+<div class="dec"><b>Seçilen düzen:</b> tam ayna; okey solda iki sütun, tavla sağda iki sütun, merdiven önü yol açık.</div></div>
+<div class="gal w"><figure><img src="img/k-akis-0.jpg" alt="Akış 0"><figcaption>başlangıç</figcaption></figure><figure><img src="img/k-akis-1.jpg" alt="Akış 1"><figcaption>adım 1</figcaption></figure><figure><img src="img/k-akis-3.jpg" alt="Akış 3"><figcaption>adım 3</figcaption></figure><figure class="pick"><img src="img/k-isleyis-plan.jpg" alt="İşleyiş planı"><figcaption>işleyiş planı</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">D-207 · varış</p><h3>Merdivenden çıkınca nerede durulur</h3>
+<p><q>Çıkınca duvar dibinde çıkmış oluyorum, çok düzgün bir görsel oluşmuyor.</q> Yedi varış adayı ve üç iniş tetiği çizildi. Öneri B idi, tasarımcı D'yi seçti: oyuncu kuyunun önünde, salona bakarak belirir.</p></div>
+<div class="gal w tall"><figure class="pick"><img src="img/k-varis.jpg" alt="Varış adayları"><figcaption>yedi aday tek panoda · D seçildi</figcaption></figure></div>
+</div>
+
+<div class="round">
+<div><p class="meta">bugün</p><h3>Kat 2 oyunda</h3>
+<p>Seçilen her parça koda girdi ve kendi bekçi testini aldı. Kat 2'nin Kat 1'de karşılığı olan her mekaniği aynen uyarlandı; yalnız görünüş yeniden soruldu.</p></div>
+<div class="gal w"><figure class="pick"><img src="img/k-oyun.jpg" alt="Kat 2 oyun"><figcaption>oyun kamerası</figcaption></figure><figure><img src="img/k-genis.jpg" alt="Kat 2 geniş"><figcaption>geniş kadraj</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="band sec" id="kurallar"><div class="in">
+<h2>Süreçten çıkan on yerleşim kuralı</h2>
+<p>Hepsi bir ret ya da bir düzeltmeden doğdu. Bugün yeni bir alan bu listeyle tasarlanıyor.</p>
+<div class="rules">
+<div><b>İnsan boyuyla ölç</b><span>Mobilyanın büyüklüğü karaktere oranla yargılanır. Tezgâh üstü 1,75'lik karakterin %51'i, masa %45'i.</span></div>
+<div><b>Ritim var, ölü ızgara yok</b><span>Gruplar ortak sütun ve satırlara oturur, grup içi ±3,5° serbest. Katı ızgara (v3) reddedildi.</span></div>
+<div><b>Duvara yapışma</b><span>4,5'lik çevre koridoru kalır. Duvara yalnız servis, tezgâh ve depo dayanır.</span></div>
+<div><b>Mekân hacimdir</b><span>Mutfak, WC, depo bir duvar kenarı değil dört köşeli odadır: zemin, fayans, ışık, davlumbaz.</span></div>
+<div><b>Detay uzak duvara</b><span>Kamera yakın duvarın iç yüzünü hiç görmez; tablolar ve raflar karşı duvara.</span></div>
+<div><b>Kilitli alan çizilmez</b><span>Ama açık alandaki kilitli obje tahta perde ve iskeleyle tadilatta durur, parasıyla açılır.</span></div>
+<div><b>Bitmiş hâl son karedir</b><span>Objeler küçük doğar, yerinde büyür. Yeni katta önce açılma akışı tasarlanır.</span></div>
+<div><b>Seviye birden çok sinyalle okunur</b><span>Örtü rengi, oturak tipi, boyut, malzeme. Her basamakta en az iki sinyal değişir.</span></div>
+<div><b>Aynı kadrajda 6-12 aday</b><span>Estetik soru metinle sorulmaz; çizilir, yan yana konur, elenir.</span></div>
+<div><b>Ölçü, sistem, sanat</b><span>Önce ölçü donar, sonra oyun sistemi, sanat cilası en son ve ölçüye dokunamaz.</span></div>
+</div>
+</div></section>
+
+<section class="band sec" id="araclar"><div class="in">
+<h2>Bunu mümkün kılan geliştirme ortamı</h2>
+<p>3B sahne gözle doğrulanamadığı için her şey sahnenin durumundan ve aynı kadrajdan alınan karelerden doğrulanır.</p>
+<div class="tools">
+<div><h3>Aday sahneleri</h3><p>Bir aday, URL'deki parametrelerle çizilen bir sahnedir: <span class="code">kat2-maket.html?v=B&amp;adim=3&amp;bolme=alcak&amp;zemin=Z2</span>. Oyunun kendi bileşenlerini kullanır, oyuna girmez.</p></div>
+<div><h3>Çekim betikleri</h3><p>Playwright her adayı aynı kamera ve aynı çözünürlükte çeker. Depodaki 1.848 karenin çoğu böyle üretildi; karar sayfaları bu karelerden kuruldu.</p></div>
+<div><h3>Dev paneli</h3><p>Yalnız geliştirmede açılır: üstten plan görünümü, ölçü ızgarası, zaman hızı, sınırsız para, kamera açısı ve sinema yolu. Üretim paketine girmez.</p></div>
+<div><h3>Bekçi testleri ve mutasyon</h3><p>141 dosyada yaklaşık 2.400 test. Her karar en az iki bilinçli bozmayla sınanır: test bozmayı yakalamıyorsa bekçi sayılmaz.</p></div>
+<div><h3>Duman testi</h3><p>Gerçek tarayıcıda 54 denetim: konsol hatası yok, HUD değerleri doğru, klavyeyle yürüyüş çalışıyor. Durum <span class="code">window.__game</span> üzerinden okunur.</p></div>
+<div><h3>Tek sayı kaynağı</h3><p>Yerleşim <span class="code">layout.ts</span> ve <span class="code">decor.ts</span> içinde veridir; denge sayıları <span class="code">economy.config.ts</span> içinde. Kod sayı gömmez.</p></div>
+</div>
+</div></section>
+
+<section class="band sec" id="dizin"><div class="in">
+<h2>Dizin: karar sayfaları ve dosyalar</h2>
+<p>Tur sırasında açılan karar sayfaları. Her biri o günün adaylarını ve sorusunu taşır.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tarih</th><th>Bölüm</th><th>Sayfa</th><th>Ne var</th></tr></thead>
+<tbody id="dz"></tbody>
+</table></div>
+<p class="meta" style="margin-top:14px">Depoda: <span class="code">docs/maket/</span> maketler · <span class="code">docs/gorsel/ss/</span> ve <span class="code">docs/kareler/</span> kareler · <span class="code">docs/tasarim/kat2/</span> Kat 2 adayları · <span class="code">memory-bank/decisions.md</span> 211 karar · <span class="code">docs/olcu-donduruldu.md</span> ölçü listesi.</p>
+</div></section>
+
+<footer class="band"><div class="in">Köşe Kıraathanesi (Tea House Tycoon) · TypeScript, React Three Fiber, KayKit CC0 · tasarım ve kod Claude ile · arşiv 30 Kasım 2026</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Büyük görünüm"><button type="button" id="lbx" aria-label="Kapat">×</button><img id="lbi" alt=""><p id="lbc"></p></div>
+
+<script>
+{
+const D=[
+['3 Eyl','Maketler','Kıraathane Genişleme Planı','RFQGyagXQJuoGQG3ZBrFsM','geliştirme planı, servis modelleri'],
+['3 Eyl','Maketler','Kıraathane Kat Maketi (v2→v5)','TmGd7dJGC9Y4XQWWVz88we','bitmiş kat, mutfak A/B'],
+['4 Eyl','Maketler','Kıraathane Büyüme Haritası','2XjyTbSByodcuMcEA9Hbm8','v6 · altı büyüme adımı'],
+['4 Eyl','Maketler','Kıraathane Salon Büyümesi','93wmHAtTzHyuc6V3aBh18c','v8 · reddedildi'],
+['4 Eyl','Maketler','Kıraathane Kare Plan','7eV9XszBdASeQxaV8nzGnz','v9 · reddedildi'],
+['4 Eyl','Maketler','Kıraathane Kat 1 Düzeni','LTNqGgN8HRx2AL5N7xfD4G','v11 · omurga + kanatlar'],
+['5 Eyl','Maketler','Maket v3 Izgara Denemesi','LHouhoUhRJmDoR8piV4aSN','katı ızgara · reddedildi'],
+['5 Eyl','Maketler','Kıraathane Üç Kat Maketi','MU2KfoPn8zdvr5TAJtWk8U','v12 · reddedildi'],
+['5 Eyl','Maketler','Kıraathane Kat Maketi (v13)','GxasUYea9XeFnBZnFJsz26','Kat 1 planı, altı adım'],
+['6 Eyl','Ölçü','34×34 Kadraj Kademeleri','EAdHNvT4ueGWHfjnM7RV6b','kat boyu ve kamera'],
+['6 Eyl','Ölçü','Faz B Geçiş Haritası','38j2qGXNZMSfU3rtXLDyvj','maketten oyuna dört karar'],
+['7 Eyl','Ölçü','Arka Bant Programı','JZLH31G1pQLXueRCQSuiKF','servis, merdiven, lavabo bandı'],
+['7 Eyl','Ölçü','Lavabo Odası Varyantları','KjjVNbvsaFndMF6gWL5JQA','üç tur lavabo'],
+['7 Eyl','Ölçü','Maket ile Oyunun Farkı','3MmQWN3zRnLMTPtESjaka1','aynı kadraj karşılaştırma'],
+['7 Eyl','Ölçü','Duvar Transkripsiyonu','VisxvTmGbiuhxAiE8QCJDi','duvar profili'],
+['7 Eyl','Ölçü','Ölçü Kararı','LwErScLXT6SmCU7bwNPtP4','insan boyu ve mobilya'],
+['7 Eyl','Ölçü','Bant ve Kamera Kararı','VE5HMjEUQGhWyq9wNzstAw','fov ve arka bant'],
+['9 Eyl','Oyunun içinde','Kıraathane Asset Panosu','6k2TVwZdLZ65PpfYAnbF7D','KayKit model seçimi'],
+['14 Eyl','Oyunun içinde','Mutfak Karar Paketi','NzUs9PeHqzj48bekL78fqm','S20 · mutfağın sınırı'],
+['14 Eyl','Oyunun içinde','Mutfağın Kademe Paftası','QXhU6FVWtETAzdAvY8qby1','S22 · altı kademe'],
+['16 Eyl','Oyunun içinde','Mutfak Dikine Duruyor','WYbL5mcuqcchywVLy3QrFY','R2 · duvara paralel'],
+['17 Eyl','Oyunun içinde','Çevre Sanatı Kontak Föyü','KoKfXtRZ3CAxMsLgcd3f3s','R4 · bahçe adayları'],
+['23 Eyl','Oyunun içinde','Banket ve Salon 3 Pad\'i','HFDeY7aeKtARrDXVArMfNy','T7 · banket büyümesi'],
+['24 Eyl','Oyunun içinde','Kıraathane Dekor Haritası','YbqrWF1n4H9F96QMsMr1tv','dokuz dekor yuvası'],
+['12 Kas','Kat 2','Kat 2 — tasarım turları','KX9AKbp2GHMgbHJmQKdwxH','plan, bölme, zemin, eşya'],
+['12 Kas','Kat 2','K2-2b — Merdiven ve Kat 2 kareleri','5urr3ut2YGwzVNrwigG1MU','merdiven ve kat bandı'],
+['12 Kas','Kat 2','Kat 2 — görsel seçim (S1)','9NwbyL23GQUfsT1UvkvsyK','balon, bahçe, para yığını'],
+['13 Kas','Kat 2','Kat 2 akışı — adım adım','TUP2kGBiStuvSudKxAYigp','açılma sırası'],
+['13 Kas','Kat 2','Kat 2 akışı — geniş kadraj adayları','Xejd4pNeiebku7FsPmjM3T','nihai düzen'],
+['13 Kas','Kat 2','Kat 2 · S3 karar paketi','5pUktw9KbYCGA2HNN6X1zz','masa seviyeleri'],
+['20 Kas','Kat 2','Tea House · S5 karar paketi','VA8jVDpqSMGMFaf2cdUYNm','oyun testi kararları']
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('dz').innerHTML=D.map(r=>`<tr><td data-l="Tarih" style="white-space:nowrap">${e(r[0])}</td><td data-l="Bölüm">${e(r[1])}</td><td data-l="Sayfa"><a href="https://claude.ai/artifact/${e(r[3])}">${e(r[2])}</a></td><td data-l="Ne var">${e(r[4])}</td></tr>`).join('');
+const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');
+document.addEventListener('click',ev=>{const t=ev.target;if(t.tagName==='IMG'&&t.closest('figure')){li.src=t.src;li.alt=t.alt;lc.textContent=t.closest('figure').querySelector('figcaption')?.textContent||'';lb.classList.add('on');document.getElementById('lbx').focus();}else if(t===lb||t.id==='lbx'){lb.classList.remove('on');}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.classList.remove('on');});
+}
+</script>
+</body>
+</html>

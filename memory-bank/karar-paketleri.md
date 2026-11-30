@@ -6,6 +6,7 @@
 >
 > Yeni karar paketi / kare üretildiğinde satır BURAYA eklenir.
 
+**YERLEŞİM SÜREÇ ARŞİVİ (STYLY sunumu, 2026-11-30):** https://claude.ai/artifact/6JaMSVHkww61MvFKWa1D4r · kaynak `docs/surec-arsivi/`
 **AÇIK SORULAR (T9 öncesi, D-144):** https://claude.ai/artifact/KeoLC7rpqJXgVGdRCPvwkd
 **T8b KARAR PAKETİ (tezgâh arkası: K10 · K9 · G-85 · G-90):** https://claude.ai/artifact/JB9KwfFMHyiuXrskQ4nGxa
 **T8a KARAR PAKETİ (zincir + T3 denge):** https://claude.ai/artifact/24vke4Lg2CCEj5yuJJJZtV
