@@ -2,7 +2,15 @@
 
 > **Bu dosya ÜZERİNE YAZILIR.** ≤ 80 satır, yalnız "şu an". Kural: `docs/oturum-akisi-mantik.md` (D-084).
 
-## ŞU AN (2026-11-24 — tam oyun testi + düzeltmeler T1-T9 bitti, main'de · sıradaki: YENİ deneme APK → kullanıcının Kat 2 testi)
+## ŞU AN (2026-11-30 — STYLY sunumu hazırlığı: yerleşim süreç arşivi yayında · PUSH YOK, yalnız yerel commit)
+
+## 🎤 STYLY SUNUMU (~2026-12-02/03) — styly.io (Paris, AI iç mimari; styly.cc DEĞİL)
+- İlgilerini çeken: kurallı mobilya yerleşimi (ölç → aynı kadrajda aday → ele → dondur). Fit notu: onlar 2D görsel üretiyor, kurallı 3D yerleşim yok.
+- ✅ 4 · Süreç arşivi: https://claude.ai/artifact/6JaMSVHkww61MvFKWa1D4r · kaynak `docs/surec-arsivi/` (59 kare, 31 karar sayfası dizini).
+- ⏭️ Kullanıcı karar verecek: 1 kurallı yerleştirme modu (dev panelinde sürükle/döndür + ızgara oturma + koridor/duvar/nav uyarısı → veri) ·
+  2 "bu odayı düzenle" (kural dosyası + 6 aday üret) · 3 ölçülü mobilya kataloğu · 5 glTF/plan dışa aktarma. Öneri: 1+2(+3).
+- **Push YASAK sunuma kadar** (hafıza feedback_sunum_oncesi_push_yok); repo public kalabilir. Sunum sonrası push'u kullanıcıya sor.
+
 
 **Kural:** Play Console'u Claude KULLANMAZ. iOS: ASC API (wordmaster anahtarı `563U28X6GK`, istemci kalıbı
 `dev-ortam/gizli/wordmaster/araclar/asc.js`); Codemagic API (kiraathane app `6aba443b9e5dcc12b726ba2b`, iş akışı `ios-yayin`,
@@ -22,12 +30,6 @@ Firebase (D-178): geri bildirim kutusu + yerel analitik yayında; Firestore'da `
 - Bekçiler: `tests/kat2-akis.test.ts` · `tests/kat2-yol.test.ts` (oturak yerleri artık `kat2/yol.ts`te).
 - Dev: `__kat2()` kat açar · `__kat2Pad(id)` Kat 2 pad'ini parasız bitirir · geniş kare `__devCam({distMul:2.2})`.
 
-## ✅ KAT 2 SPRINT S3 (D-195) — defter `docs/sprintler/kat2-S3-defter.md` · üretimde kapı kapalı
-- Masa Sv1-5 = ücret + geliş (UG/SB3T, config `kat2.masaSv`), Kat 1 kuralı: tek hedef (D-124) + görev kapısı (D-142) ·
-  tavla Sv4 koyu cila · Kat 2 sesleri (takırtı + ilk çıkış Aday 2) · görev hattı 18+2 + Kat 1 kutlama ritmi · 6 başarım ·
-  analitik. **Kural: Kat 2 = Kat 1 uyarlaması, seçenek sorulmaz** (hafıza feedback_kat2_kat1_uyarla).
-- Dev: `__kat2Sv(id, sv)` · `__game().kat2.{masaSv,gorev}` · Kat 2 karesi `__sinema({pos,bak,fov})` (`__devCam`/`__teleport` Kat 2'de etkisiz).
-
 ## ✅ KAT 2 SPRINT S4 (2026-11-19) — plan `docs/sprintler/kat2-S4-plan.md`
 - D-206: hedef çarpanı + Usta (+%20, `k2:<masaId>`) Kat 2'de · uzun görevler üçe bölündü (en uzun 19,8 dk) · Kat 2 7,40/7,74 sa.
 - D-207: Kat 2 varışı kuyunun önünde (aday D; iniş arkadan itme, şikâyet gelirse T2 zemin "Kat 1" / T3 HUD düğmesi).
@@ -45,7 +47,7 @@ Firebase (D-178): geri bildirim kutusu + yerel analitik yayında; Firestore'da `
 - Kilit yok · Kat 2 kadraj kapısı (`kat2/gorusKapisi`, yavaş cihazda 21-24 → 46 fps girişte; kalabalıkta 66 → 37 ms dev) · iPad hedef oku ·
   Usta ✕ · ipucu · bardak · sokak boşluğu. Görev kartı satır kırması REDDEDİLDİ (kart büyümez). vitest 2451 · duman 79/79 · EN 4/4.
 
-## ⏭️ SIRADAKİ ADIM — yeni deneme APK + kullanıcının Kat 2 testi
+## ⏭️ BEKLEYEN (sunumdan sonra) — yeni deneme APK + kullanıcının Kat 2 testi
 - **Oturum açılışında:** (1) YENİ APK derle (21 Kasım APK'sında düzeltmeler YOK): google-services.json'a geçici `.deneme` istemcisi +
   `VITE_KAT2=1 VITE_DENEME=1 npm run apk`, sonra geri al · (2) `npm run dev` + adresi ver. Geri bildirim →
   `docs/geribildirim-oyun-testi-<tarih>.md` (G-131…) → S6. Yayın yolu: test → "nihai" → 1.1 paketi → iOS + Play zip.
@@ -54,7 +56,6 @@ Firebase (D-178): geri bildirim kutusu + yerel analitik yayında; Firestore'da `
 - Açık (sonraki tur, kullanıcıya sorulmadı): siyah-beyaz mutfak teması mağazaya geri konsun mu · Kat 1 oto-toplanan sikkede
   "+X" çıkıyor (Kat 2'de sessiz) · `tools/simulate.ts` G-92 %40 kuralını bilmiyor · Kat 2 Sv5'te 124 gövde/26 ms (gölge kısma önerisi) ·
   uzak masaya ilk grup hızlı yürür · `kameraBakanBolme`/`cepheLook` artık kullanılmıyor (temizlik) · G-120 "sonra değişebilir".
-- Ajan dersi: worktree silmek `node_modules` bağlantısını siler → ajanlara worktree yasak; derleme kontrolü `npx tsc -b` (noEmit -p . kaçırıyor).
 - Bu makinede Android SDK `F:/Android/Sdk` (local.properties düzeltildi, git dışı).
 - **Yayına kullanıcı "nihai" deyince** (2026-11-18). 1.1 listesi: `VITE_KAT2=1` · Game Center 6 başarım · "Yenilikler" TR+EN · iOS Codemagic + Play zip · tam test + eski kayıt açılışı.
 
@@ -74,7 +75,6 @@ TR+EN metin (ChatGPT mikrometin). TestFlight'ta pencere çıkmaz; doğrulama yay
 
 ## AÇIK KALEMLER
 - Kat 2: balkon (D-179 D adayı) hâlâ "düşünürüz" · bölme yürüme yolunu uzatır → K2-5'te ölç · okeyde 4 / tavlada 2 kişi sabit.
-- Küçükler: Usta kartındaki açık mavi "0/7" · küçük resimde zayıf üç · lint: `tools/kat2-*.tsx` 46 (dev araçları, react-refresh kuralı).
 - Play: servis hesabı JSON'u → RevenueCat; RC'de Android baslangic/reklamsiz = Non-consumable.
 - iOS'ta iCloud kayıt gerçek cihazda denenmedi · AdMob "ABD eyalet yönetmelikleri" bakılmadı.
 - Ana görev ödülüne "video izle 2×" sorusu açık (varyant kapısı) · `i18n/baslat` Preferences'tan önce okuyor (küçük).

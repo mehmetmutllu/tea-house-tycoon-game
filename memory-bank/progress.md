@@ -207,3 +207,6 @@ G-01…G-91 tam listesi + kullanıcının kendi cümleleri: `docs/geribildirim-o
 - D-046 ④ kaba, ⑤ yok · sipariş nesnesi v1.1'de.
 - Gölgenin telefondaki maliyeti ölçülmedi — **Faz F riski**.
 - Bundle ~1.17MB (three.js) — Faz F'de kod-bölme.
+
+## Sunum hazırlığı (STYLY, 2026-11-30)
+- Yerleşim süreç arşivi yayında: maket v2-v15 · ölçü · oyun içi · Kat 2 turları tek sayfada · `docs/surec-arsivi/` · push sunuma kadar yok.
